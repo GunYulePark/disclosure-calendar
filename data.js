@@ -22,13 +22,30 @@ window.DISCLOSURE_DATA = {
     ['한 해를 닫고, 다음 주총으로', '의결권 기준일과 배당 기준일을 구분하고, 주총 안건과 연말 변동을 점검하세요.', ['기준일', '주총 준비']]
   ],
   guides: [
+    { id:'report-xbrl', category:'report', title:'XBRL 작성 요청·최종 검증', timing:'감사·검토보고서 초안 수령 시', summary:'초안부터 XBRL 작성 일정을 잡고 최종 재무제표로 다시 검증합니다.', steps:['감사·검토보고서 초안과 작성 범위를 용역 담당자에게 전달','연결·별도 주석, 표·단위·당기 수치가 맞는지 대조','최종본으로 갱신하고 DART 제출 파일의 오류 확인'], supplies:['감사·검토보고서', '최종 재무제표', 'XBRL 작성본'], partners:'재경 · XBRL 작성 업체', source:'정기보고서 인수인계 5쪽 · 주주총회 26쪽' },
+    { id:'report-company-business', category:'report', title:'정기보고서 본문 · 회사·사업 현황', timing:'정기보고서 작성 중', summary:'회사·사업 장의 변경사항을 부서 회신과 당기 자료에 맞춰 정리합니다.', steps:['개요·연혁·주식 총수·정관 변경 이력을 직전 보고서와 대조','상품·제품·원재료·생산설비와 매출·수주 수치를 반영','리스크·파생거래·주요계약·연구개발·기타 참고사항 점검'], supplies:['부서별 회신', '정관·주식 현황', '연결재무제표 주석'], partners:'기획 · 재경 · 사업부서 · 연구개발', source:'정기보고서 인수인계 6–23쪽' },
+    { id:'report-finance-capital', category:'report', title:'정기보고서 본문 · 자금조달·재무', timing:'결산 수치와 주석 확보 시', summary:'자금조달과 재무 관련 항목을 확정된 당기 자료로 갱신합니다.', steps:['증권 발행과 조달자금의 실제 사용 현황 대조','차입·채무증권과 주요 재무항목을 연결·별도별로 확인','재무제표 주석과 본문·상세표 사이 금액과 기준일 맞추기'], supplies:['증권 발행 내역', '자금 사용 자료', '재무제표 주석'], partners:'재경 · 기획', source:'정기보고서 인수인계 24–29쪽' },
+    { id:'report-governance-appendices', category:'report', title:'정기보고서 본문 · 감사·지배구조·상세표', timing:'정기보고서 작성 중', summary:'감사, 주주, 임원과 계열회사 변동을 확인해 본문과 상세표에 반영합니다.', steps:['외부감사·내부통제, 이사회·감사기구 활동과 참석 여부 확인','주주·임직원·계열회사와 대주주 거래를 자료별 기준일에 맞춰 갱신','우발사항 등 투자자 보호 항목과 연결 대상·계열·출자 상세표를 대조'], supplies:['이사회·감사기구 의사록', '주주명부·지분공시', '재무제표 주석'], partners:'기획 · 재경 · 인사 · 관련 부서', source:'정기보고서 인수인계 30–38쪽' },
+    { id:'earnings-attachment', category:'earnings', title:'잠정실적 공시 첨부·제출 전 점검', timing:'잠정실적 공시 전', summary:'요약재무제표와 잠정실적 문안을 거래소 제출 전에 확인합니다.', steps:['별도 재무제표를 기준으로 요약재무제표 작성·날인 준비','최신 거래소 양식에 잠정실적과 첨부파일 반영','미리보기로 숫자·기간·첨부가 맞는지 확인한 뒤 내부 확인 절차 진행'], supplies:['별도 재무제표', '요약재무제표', '공시문안'], partners:'재경 · 공시 담당', note:'첨부 범위와 접수·승인 시각은 해당 건의 최신 양식과 안내를 확인합니다.', source:'실적공시 인수인계 8·11–14쪽' },
+    { id:'earnings-release-ir', category:'earnings', title:'실적 공시 승인 확인·IR 자료 배포', timing:'실적 공시 공개 확인 직후', summary:'공시가 승인되어 공개된 것을 확인하고 애널리스트 자료와 컨퍼런스콜을 진행합니다.', steps:['거래소 승인·공개 상태와 공개 수치 확인','승인 확인 뒤 영업실적 자료와 매출 자료를 수신 대상에 배포','컨퍼런스콜을 진행하고 질의와 후속 확인 사항 정리'], supplies:['공개 공시', '영업실적 자료', '품목별 매출 자료'], partners:'IR · 홍보 · 재경', source:'실적공시 인수인계 5–6·9–10쪽' },
+    { id:'ownership-investee', category:'ownership', title:'타 상장사 지분 변동·보고 검토', timing:'보유 또는 거래 계획의 변경 시', summary:'보유한 타 상장사 지분의 취득·처분과 보고 의무를 확인합니다.', steps:['기획·투자 담당자에게 보유·거래 의사결정 확인','직전 공시와 비교해 신고 주체·공동보고 범위 검토','보고 의무와 제출 시점은 해당 사유에 맞춰 확인'], supplies:['직전 보고서', '지분 변동 자료', '거래 증빙'], partners:'기획 · 투자 · 공시 담당', source:'지분공시 인수인계 4쪽' },
+    { id:'agm-staggering', category:'agm', title:'주총분산 자율준수프로그램 신청', timing:'2월 중순 준비 · 실제 접수기간 확인', summary:'주총 예정일과 상장협의 당해 연도 신청 안내를 확인합니다.', steps:['참여 대상·접수 기간과 주총 일정 확인','신청서와 필요한 내부 확인·서명 준비','신청 후 접수 여부와 공시 필요 사항 확인'], supplies:['상장협 안내', '신청서'], partners:'기획 · 공시책임자 · 상장회사협의회', source:'주주총회 인수인계 2쪽' },
+    { id:'agm-proxy', category:'agm', title:'외국인주주 위임 동의·기관 위임장 확인', timing:'2월 초 안내 수신 · 주총 전 위임장 수령', summary:'외국인주주의 위임 동의와 기관의 위임장 수령을 나누어 관리합니다.', steps:['예탁원 안내에 따라 동의서·인감 증빙과 접수기한 확인','기관 위임장을 수령해 수령증 회신과 사전 질의 대응','현장·위임·전자투표 의결권을 합산하고 결과 보고 준비'], supplies:['위임 동의서', '인감 증빙', '위임장·수령증'], partners:'예탁결제원 · 기관 주주 · 기획', source:'주주총회 인수인계 25·29쪽' },
+    { id:'agm-dividend-record', category:'agm', title:'현금배당 기준일 별도 결의·공시', timing:'배당기준일 설정 이사회 후', summary:'현금배당 기준일의 별도 안건, 공시, 홈페이지 게시 및 예탁원 통보를 관리합니다.', steps:['별도 안건 상정과 기준일 의사록 작성·날인','결의 내용으로 거래소 공시 및 홈페이지 전자공고·팝업 게시','예탁원에 날인 공문과 의사록·관련 정관 자료 접수'], supplies:['기준일 이사회 의사록', '공시문안', '예탁원 공문·정관'], partners:'기획 · 홍보 · 예탁결제원', note:'정기주총 의결권 기준일과 배당기준일은 각각 확인합니다.', source:'주주총회 인수인계 13–15쪽 · 보충 문서' },
+    { id:'agm-report-print', category:'agm', title:'사업·영업보고서 인쇄 준비', timing:'보고서 최종본 확정 후 · 주총 전', summary:'주총 배포용 사업보고서와 영업보고서의 인쇄·납품을 점검합니다.', steps:['최종본과 인쇄 수량 확정','교정본에서 목차·수치·페이지 확인','주총 준비 일정에 맞춰 납품과 비치 확인'], supplies:['사업보고서', '영업보고서', '교정본'], partners:'기획 · 인쇄 담당', source:'주주총회 인수인계 3·27쪽 · 기타업무 20쪽' },
+    { id:'agm-result-register', category:'agm', title:'주총 결과 등록 · 전자투표 시스템', timing:'주총 후 7일 이내 목표 · 서비스 안내 확인', summary:'공시한 의결권 결과와 같은 수치로 전자투표 시스템에 등록합니다.', steps:['안건별 찬성·반대·기권 집계가 공시와 일치하는지 대조','전자투표 시스템에 총회 결과와 안건별 결과 입력','등록 상태 확인 및 증빙 보관'], supplies:['주총 결과 공시', '의결권 행사 집계표'], partners:'기획 · 전자투표 서비스 담당', source:'주주총회 인수인계 30·33–34쪽' },
+    { id:'industry-review', category:'agm', title:'거래소 업종심사자료 제출', timing:'3월 말 관리 목표 · 당해 연도 안내 확인', summary:'최근 3개 연도의 제품·상품·기타 매출을 업종심사 양식에 정리합니다.', steps:['제품 상위 품목 및 상품·기타 매출을 재경과 대조','최신 제출 항목과 제출기한을 확인하고 내부 검토','거래소 제출 후 접수 상태 확인'], supplies:['3개 연도 매출 집계', '거래소 안내'], partners:'재경 · 공시 담당', source:'주주총회 인수인계 35쪽' },
+    { id:'cash-dividend-payment', category:'agm', title:'배당 명세표·지급의뢰·자금 확인', timing:'배당기준일 이후 · 지급일과 예탁원 안내에 따름', summary:'대상 주주 명세와 실제 지급액을 맞추고 의뢰·입금 일정을 관리합니다.', steps:['배당 주주 명세표와 주주구분별 합계표 확보','지급의뢰서와 내부 결재 자료의 실 지급액 대조','출납과 지급 전 입금 마감 및 지급 처리 결과 확인'], supplies:['배당 주주 명세표', '주주구분별 합계표', '지급의뢰서'], partners:'예탁결제원 · 재경 · 출납', source:'주주총회 인수인계 37–38쪽' },
+    { id:'shareholder-analyst-care', category:'other', title:'주주 응대·애널리스트 현황 관리', timing:'방문·문의·리포트 발간 시', summary:'주주 문의와 애널리스트 연락·커버리지 변경을 내부 기준에 따라 관리합니다.', steps:['주주 문의를 담당자에게 연결하고 최신 명부와 응대 이력 확인','커버·비커버 애널리스트 목록과 공개 리포트 갱신','미팅과 비용은 승인된 사내 절차에 따라 기록하고 실제 증빙 보관'], supplies:['최신 주주명부', 'IR 미팅 기록', '공개 리포트'], partners:'기획 · IR · 재경', source:'기타업무 인수인계 7–11쪽' },
+    { id:'ir-website-posting', category:'other', title:'홈페이지 전자공고·보고서·자료 게시', timing:'공시·공고·공개 자료 발간 후', summary:'공개 승인된 자료를 사이트의 알맞은 게시판에 등록하고 열리는지 확인합니다.', steps:['배당·주총·결산·감사인 공고는 전자공고 게시판에 등록','정기보고서는 보고서 게시판에 첨부하고 게시 상태 확인','외부 리포트는 공유 권한을 확인한 뒤 IR 자료 게시판에 등록'], supplies:['공개용 문안', '최종 첨부파일', '게시 승인'], partners:'기획 · IR · 홍보', source:'기타업무 인수인계 12–14쪽' },
+    { id:'agm-expense-close', category:'other', title:'주총 후 공증·등기 비용 정산', timing:'4월 중 · 청구 및 증빙 수신 시', summary:'인쇄·위임장·공증·등기 관련 비용을 실제 청구와 증빙으로 정리합니다.', steps:['공증·등기 및 관련 증빙을 담당자에게 받기','실제 비용을 확인하고 사내 결재 절차에 맞춰 처리','예산 환입 또는 부서 예산 집행 처리 여부를 확인'], supplies:['청구서', '영수증·등기 증빙', '결재 자료'], partners:'기획 · 재경 · 법무 담당', source:'기타업무 인수인계 20쪽 · 주주총회 36쪽' },
     { id:'collect', category:'report', title:'정기보고서 자료 취합', timing:'분기말 또는 다음 달 첫째 주', summary:'작성 요청자료를 붙여 협조문을 보내고 부서별 회신을 모읍니다.', steps:['기존 요청자료를 당기 기준으로 고쳐 협조문 발송','회신 기한을 정하고 미회신 부서에 개별 연락','연구개발·주요계약 등 추가 확인 사항 정리'], supplies:['작성 요청자료', '부서별 회신'], partners:'사업부서 · 인사 · 재경', note:'원문의 10월 1일 요청·15일 회신은 사례입니다. 회신 기한은 제출 일정에 맞춰 정하세요.', source:'정기보고서 인수인계 2–4쪽 · 보충 문서' },
     { id:'quarter-report', category:'report', title:'분기·반기보고서 제출', timing:'5월 · 8월 · 11월', summary:'재무제표와 부서별 회신을 반영하고 XBRL을 확인해 제출합니다.', steps:['연결 기준 본문과 당기 변동 사항 업데이트','XBRL·재무제표 숫자를 재경과 교차 확인','첨부서류 확인 후 제출하고 회사 홈페이지에 게시'], supplies:['부서별 회신', '해당 감사·검토보고서', 'XBRL'], partners:'재경 · XBRL 작성 업체 · 관계 부서', note:'일반 제출기한은 분기·반기 종료 후 45일이며 예외·휴일은 DART에서 확인합니다. 달력의 10일은 내부 준비 목표 예시입니다.', source:'정기보고서 인수인계 5쪽 · 기타업무 13쪽', links:[['DART 제출기한 확인','https://dart.fss.or.kr/info/main.do?menu=420']] },
     { id:'annual-report', category:'report', title:'사업보고서 제출·홈페이지 게시', timing:'주총 D−7 목표 · 3월', summary:'주총 일정과 법정 제출기한을 함께 보고 사업보고서를 마무리합니다.', steps:['감사보고서·주요 첨부서류와 XBRL 최종 점검','본문과 재무제표·주주·이사회 내용 교차 확인','DART 제출 후 회사 홈페이지 게시 확인'], supplies:['연결·별도 감사보고서', 'XBRL', '정관·영업보고서 등 첨부'], partners:'재경 · XBRL 작성 업체 · 홍보', note:'일반 사업보고서 기한은 결산 후 90일입니다. 주총 전 보고서 제공 일정도 별도로 충족해야 하므로 실제 제출일을 협의하세요.', source:'정기보고서 인수인계 5쪽 · 주주총회 26쪽', links:[['DART 공시업무 스케줄','https://dart.fss.or.kr/info/main.do?menu=420'],['보고서 제공 관련 공시 사례','https://kind.krx.co.kr/external/2026/03/11/000103/20260311000286/00591.htm']] },
     { id:'report-updates', category:'report', title:'보고서 본문 변동 점검', timing:'정기보고서 작성 때마다', summary:'전기 내용을 그대로 두기 쉬운 항목을 확인합니다.', steps:['종속회사·계열회사·출자 현황 업데이트','연구개발·차입·사모자금 사용내역 확인','이사회·임직원·주주·내부회계 현황 갱신'], supplies:['재무제표 주석', '이사회 의사록', '담당 부서 회신'], partners:'재경 · 기획 · 인사 · 연구개발', note:'연구개발 기재지침과 신규 서식은 제출 때 최신 기준으로 확인하세요.', source:'정기보고서 인수인계 6–38쪽 · 보충 문서' },
     { id:'disclosure-check', category:'report', title:'분기 공시체크리스트 발송', timing:'매분기', summary:'사업부서가 공시 사유를 놓치지 않도록 점검표를 공유합니다.', steps:['최신 공시 기준과 제약·바이오 안내 반영','관련 부서에 점검 협조문 발송','진행 중인 임상·허가 건은 후속 시점 개별 확인'], supplies:['공시체크리스트', '진행 과제 현황'], partners:'사업개발 · 제품개발 · 임상 · 기획', note:'회신이 없다는 이유만으로 공시 사유가 없다고 판단하지 않습니다.', source:'정기보고서 인수인계 4쪽 · 보충 문서' },
     { id:'earnings-plan', category:'earnings', title:'실적발표 일정 조율', timing:'분기 마감 다음 달 · 일정 협의', summary:'회계 검토와 관계사 일정을 확인해 실적발표일을 정합니다.', steps:['재경에 감사·검토 완료 예정일 확인','관계사 담당자와 발표일·컨퍼런스콜 시간 조율','기준일 설정에 확정된 발표일 입력'], supplies:['감사·검토 일정', '관계사 발표 일정'], partners:'재경 · 관계사 공시 담당', note:'원문의 마지막 금요일은 통상 안내 기준입니다. 확정일로 자동 반복하지 않습니다.', source:'실적공시 인수인계 9쪽 · 보충 문서' },
-    { id:'earnings-data', category:'earnings', title:'매출 분석·실적자료 준비', timing:'월·분기 매출 마감 후', summary:'매출 데이터와 재무제표를 바탕으로 공시·IR 자료를 준비합니다.', steps:['당기·전년 동기 매출을 브랜드별로 정리','손익·주요 품목·연구개발비를 재경 자료와 확인','실적 PPT와 상위 품목 매출자료 작성'], supplies:['매출 원자료', '재무제표', '연구개발비 자료'], partners:'재경 · 연구개발 담당', note:'자료별 연결·별도 구분과 연구개발비 집계 기준을 확인하세요.', source:'실적공시 인수인계 2–7쪽' },
+    { id:'earnings-data', category:'earnings', title:'매출 분석·실적자료 준비', timing:'월·분기 매출 마감 후', summary:'매출을 추출해 브랜드별 누적순매출 피벗과 배포용 실적자료를 준비합니다.', steps:['마감 자료에서 브랜드별 누적순매출을 피벗으로 정리','신제품·주요 품목 매출과 별도 손익을 교차 확인','재경에서 총연구개발비를 받아 실적 PPT와 공개 후 배포할 표를 작성'], supplies:['매출 원자료', '재무제표', '총연구개발비 자료'], partners:'재경 · 연구개발 담당', note:'경상연구개발비와 총연구개발비를 구분하고 IR 자료와 공시의 연결·별도 기준을 대조합니다.', source:'실적공시 인수인계 2–7쪽' },
     { id:'earnings-notice', category:'earnings', title:'실적발표 일정 안내', timing:'발표 D−7 목표', summary:'애널리스트에게 발표일과 컨퍼런스콜 접속 안내를 보냅니다.', steps:['확정된 발표 일시와 수신 대상 확인','회의 시간을 예약하고 접속 정보 준비','일정·컨퍼런스콜 안내 발송'], supplies:['발표 일정', '수신자 목록', '회의 정보'], partners:'IR · 회의 운영 담당', note:'일정 안내에 미공개 실적 수치를 포함하지 않습니다.', source:'실적공시 인수인계 9–10쪽' },
     { id:'earnings-pr', category:'earnings', title:'홍보 자료 사전 확인', timing:'발표 D−2 목표', summary:'완성된 실적자료를 홍보 담당자와 확인합니다.', steps:['최종 실적자료 숫자 교차 점검','홍보 담당자에게 검토용 자료 전달','공시 승인 이후의 배포 시점 재확인'], supplies:['최종 실적자료', '보도자료 초안'], partners:'재경 · 홍보', note:'검토용 공유와 외부 배포를 구분하고 공개 시점을 맞추세요.', source:'실적공시 인수인계 7쪽' },
     { id:'earnings-release', category:'earnings', title:'잠정실적 공시·컨퍼런스콜', timing:'확정한 발표일', summary:'공시 승인을 확인한 뒤 자료를 배포하고 컨퍼런스콜을 진행합니다.', steps:['기간·수치를 재경과 확인하고 공시 접수','공시 승인·공개 상태를 확인한 후 자료 발송','실적 설명 컨퍼런스콜 및 질의 대응'], supplies:['공시문안', '날인된 요약재무제표', '배포용 IR 자료'], partners:'재경 · IR · 홍보', note:'실적자료는 반드시 공시 승인 확인 후 배포합니다. 홈페이지 게시 범위는 내부 기준을 따르세요.', source:'실적공시 인수인계 8–14쪽' },
@@ -51,7 +68,7 @@ window.DISCLOSURE_DATA = {
     { id:'share-register', category:'other', title:'분기 주주명부 사전 신청·수수료', timing:'3·6·9월 중순 전 확인', summary:'분기 종료 전 신청 수요와 수수료 납부를 챙깁니다.', steps:['예탁결제원 안내·납부고지서 수신 확인','실제 납부 기한 안에 사전 신청·납부','분기 종료 후 명세표 수령 공문 접수'], supplies:['납부고지서', '명세표 수령 신청서'], partners:'예탁결제원 · 재경', note:'인수인계서상 통상 15일이나 고지서 기한이 우선입니다. 연말 명부는 별도 절차를 확인하세요.', source:'기타업무 인수인계 3–6쪽 · 보충 문서', links:[['예탁결제원 증권대행','https://ta.ksd.or.kr']] },
     { id:'ownership-check', category:'ownership', title:'주주명부·임원 보유 현황 확인', timing:'분기 명부 수령 시', summary:'임원과 주요주주의 보유·변동 현황을 확인합니다.', steps:['새 임원 선임·직급 변경·주식 보유 여부 확인','주주명부와 직전 지분공시의 변동 대조','보고 의무자와 필요한 공시를 구분해 협의'], supplies:['주주명부', '임원 현황', '직전 보고서'], partners:'인사 · 관계사 지분공시 담당', note:'개인 보고 의무와 회사의 거래소 신고를 구분합니다.', source:'지분공시 인수인계 2–4쪽 · 보충 문서' },
     { id:'pledge', category:'ownership', title:'주식담보 계약 변동 확인', timing:'3·6·9·12월 · 실제 계약 만기 확인', summary:'담보계약의 연장·변경이 있는지 담당자에게 확인합니다.', steps:['이번 분기 실제 계약 만기와 연장 계획 확인','변경 내용과 증빙자료 수령','대표보고자와 공시 필요 여부·기한 협의'], supplies:['계약 변경 내역', '관련 증빙'], partners:'관계사 지분공시 담당', note:'분기 반복은 인수인계 당시 계약 기준입니다. 현재 계약과 일치하는지 먼저 확인하세요.', source:'지분공시 인수인계 2–3쪽' },
-    { id:'ownership-event', category:'ownership', title:'지분 변동 발생 시 공시 검토', timing:'매매·증여·신규 선임 등 발생 시', summary:'대량보유·임원 소유상황·최대주주 변동 신고를 구분합니다.', steps:['변동 원인·발생일·주식 수와 거래 증빙 확보','각 보고 의무자와 제출 창구·적용 기한 확인','관련 공시를 맞춰 진행하고 보관'], supplies:['거래·증여 증빙', '직전 공시', '변동 내역'], partners:'보고 의무자 · 관계사 · 인사', note:'일률적인 5일 기한으로 계산하지 않습니다. 거래계획 보고 등 적용 여부도 최신 기준으로 확인하세요.', source:'지분공시 인수인계 3–4쪽 · 보충 문서' },
+    { id:'ownership-event', category:'ownership', title:'지분 변동 발생 시 공시 검토', timing:'매매·증여·신규 선임 등 발생 시', summary:'대량보유·임원 소유상황·최대주주 변동 신고에 필요한 주체와 자료를 확인합니다.', steps:['대량보유 보고의 현 대표보고자·공동보고 범위와 직전 보고서 확인','임원·주요주주 소유상황 보고의 개인별 의무와 변동 자료 확인','최대주주 등 변동의 거래소 신고 주체·위임 운영과 제출 상태 확인'], supplies:['거래·증여 증빙', '직전 공시', '변동 내역'], partners:'보고 의무자 · 관계사 · 인사', note:'발생일·주식 수·사유를 확보하고, 각 서식과 기한·거래계획 보고 적용 여부는 최신 기준으로 확인합니다.', source:'지분공시 인수인계 2–4쪽 · 보충 문서' },
     { id:'timely-event', category:'report', title:'임상·허가·계약 등 수시공시', timing:'사유 발생 시', summary:'중요 사실을 파악하면 공시 대상과 제출 시점을 검토합니다.', steps:['사업부서에서 사실관계와 증빙 확보','최신 공시규정·제약바이오 안내와 적용 여부 확인','거래소와 필요 사항을 협의하고 내부 검토 후 제출'], supplies:['사실 확인 자료', '계약·결정 증빙', '공시문안'], partners:'사업개발 · 제품개발 · 임상 · 기획', note:'원문의 당일 제출 시간 등을 모든 사유에 일률 적용하지 않습니다.', source:'보충 문서 · 정기보고서 인수인계 4쪽' },
     { id:'governance', category:'report', title:'기업지배구조보고서 준비', timing:'4~5월 준비 · 공식 제출기한 확인', summary:'주주·이사회·감사기구 관련 자료와 준수 현황을 정리합니다.', steps:['거래소 최신 가이드라인·적용 범위 확인','관련 부서와 자료·핵심지표 현황 점검','작성·검토 일정을 잡고 제출기한 확인'], supplies:['지배구조 가이드라인', '정관·이사회 자료', '핵심지표 현황'], partners:'기획 · 재경 · 인사 · 관계사', note:'보충 메모의 ‘6월’은 확정 기한으로 사용하지 않았습니다. 5월 중 공식 일정 확인 업무로 배치했습니다.', source:'보충 문서', links:[['KIND 최신 안내 확인','https://kind.krx.co.kr']] },
     { id:'monthly-admin', category:'other', title:'월간 주식사무·정기 비용', timing:'매월 · 안내 수신 시', summary:'주가정보 이용료와 매출자료, 정기 설문을 확인합니다.', steps:['주가정보 이용료 세금계산서 확인·전표 처리','월 마감 매출자료를 IR용으로 정리','기업경기동향조사 등 수신 안내 확인'], supplies:['세금계산서', '월간 매출자료', '안내 메일'], partners:'재경 · IR · 관련 업체', note:'납부 금액·계정·수신 담당자는 최신 계약과 내부 기준을 확인하세요.', source:'기타업무 인수인계 15·27쪽 · 실적공시 5쪽' },
@@ -63,6 +80,10 @@ window.DISCLOSURE_DATA = {
   ],
   /* 아래 기간은 사용자가 요청한 업무 계획 초안이며 원문에 명시된 소요일·법정기한이 아닙니다. */
   planning: {
+    'report-updates': {day:5, days:3},
+    'agm-staggering': {day:15, days:1},
+    'agm-proxy': {day:3, days:1},
+    'agm-expense-close': {day:14, days:2},
     'monthly-admin': {day:25, days:1},
     'collect': {day:1, days:7},
     'quarter-report': {day:3, days:5},
@@ -90,6 +111,7 @@ window.DISCLOSURE_DATA = {
   monthRules: [
     { guide:'monthly-admin', months:[1,2,3,4,5,6,7,8,9,10,11,12] },
     { guide:'collect', months:[1,4,7,10] },
+    { guide:'report-updates', months:[3,5,8,11] },
     { guide:'quarter-report', months:[5,8,11] },
     { guide:'disclosure-check', months:[1,4,7,10] },
     { guide:'earnings-plan', months:[1,4,7,10] },
@@ -102,17 +124,21 @@ window.DISCLOSURE_DATA = {
     { guide:'yearend-register', months:[1] },
     { guide:'annual-fees', months:[1] },
     { guide:'closing-board', months:[2] },
+    { guide:'agm-proxy', months:[2] },
+    { guide:'agm-staggering', months:[2] },
     { guide:'agm-board', months:[2] },
     { guide:'evote-setup', months:[2] },
     { guide:'audit-report', months:[3] },
     { guide:'annual-report', months:[3], unlessAgm:true },
     { guide:'association-fees', months:[3] },
+    { guide:'agm-expense-close', months:[4] },
     { guide:'share-register', months:[3,6,9] },
     { guide:'pledge', months:[3,6,9,12] },
     { guide:'governance', months:[4,5] },
     { guide:'membership-renew', months:[10] }
   ],
   dateRules: [
+    { guide:'industry-review', month:3, day:31, label:'연간 관리 목표 · 거래소 안내 확인' },
     { guide:'quarter-report', month:5, day:10, title:'1분기보고서 최종 점검', label:'내부 목표 예시' },
     { guide:'quarter-report', month:8, day:10, title:'반기보고서 최종 점검', label:'내부 목표 예시' },
     { guide:'quarter-report', month:11, day:10, title:'3분기보고서 최종 점검', label:'내부 목표 예시' }
@@ -126,11 +152,13 @@ window.DISCLOSURE_DATA = {
     { guide:'rehearsal', offset:-2, label:'리허설 목표' },
     { guide:'final-rehearsal', offset:-1, label:'투표 마감 17:00 · 일정 확인' },
     { guide:'agm-day', offset:0, label:'입력한 주총일', confirmed:true },
-    { guide:'agm-followup', offset:7, label:'후속 진행상황 확인 목표' }
+    { guide:'agm-followup', offset:7, label:'후속 진행상황 확인 목표' },
+    { guide:'agm-result-register', offset:7, label:'전자투표 시스템 등록 목표' }
   ],
   earningsRules: [
     { guide:'earnings-notice', offset:-7, label:'사전 안내 목표' },
     { guide:'earnings-pr', offset:-2, label:'홍보 검토 목표' },
+    { guide:'earnings-attachment', offset:-2, label:'공시 첨부 검토 목표' },
     { guide:'earnings-release', offset:0, label:'입력한 실적발표일', confirmed:true }
   ]
 };
