@@ -8,7 +8,8 @@ for(const file of ['data.js','calendar.js'])vm.runInContext(fs.readFileSync(path
 const D=context.window.DISCLOSURE_DATA,C=context.window.CalendarCore;
 test('공시 자료와 일정 참조가 모두 연결된다',()=>{
   const ids=D.guides.map(g=>g.id);assert.equal(new Set(ids).size,ids.length);
-  for(const rule of [...D.monthRules,...D.dateRules,...D.agmRules,...D.earningsRules])assert.ok(ids.includes(rule.guide),rule.guide);
+  for(const rule of [...D.monthRules,...D.dateRules,...D.agmRules,...D.earningsRules,...D.onDemandRules])assert.ok(ids.includes(rule.guide),rule.guide);
+  for(const guide of D.ongoingGuides)assert.ok(ids.includes(guide),guide);
   for(const guide of D.guides){assert.ok(guide.source);assert.ok(D.categories.some(c=>c.id===guide.category));assert.ok(guide.steps.length<=3);}
 });
 test('윤년과 잘못된 날짜를 구분하고 날짜를 이동한다',()=>{
@@ -18,9 +19,35 @@ test('윤년과 잘못된 날짜를 구분하고 날짜를 이동한다',()=>{
 });
 test('미확정 주총·실적발표일을 임의로 만들지 않는다',()=>{
   const list=C.eventsForYear(D,2027,{});
-  assert.equal(list.filter(e=>e.id.startsWith('agm-')||e.id.startsWith('earnings-')).length,0);
+  const dependent=list.filter(e=>e.id.startsWith('agm-')||e.id.startsWith('earnings-'));
+  assert.ok(dependent.length>0&&dependent.every(e=>e.onDemand&&!e.date&&!e.confirmed));
   assert.ok(list.some(e=>e.id==='month-2027-03-annual-report'&&e.draft&&!e.confirmed));
   assert.equal(list.filter(e=>e.date).every(e=>!e.confirmed),true);
+});
+test('다섯 인수인계서의 업무가 2027년 12개월과 분기별 계획에 연결된다',()=>{
+  const list=C.eventsForYear(D,2027).filter(e=>e.month.startsWith('2027-'));
+  const months=guide=>list.filter(e=>e.guide===guide).map(e=>e.month.slice(-2)).join(',');
+  for(const guide of D.guides)assert.ok(months(guide.id),guide.id);
+  for(const guide of ['monthly-admin','monthly-sales','economic-survey','ownership-event'])
+    assert.equal(months(guide),'01,02,03,04,05,06,07,08,09,10,11,12');
+  assert.equal(months('collect'),'01,04,07,10');
+  assert.equal(months('pledge'),'03,06,09,12');
+  assert.equal(months('report-xbrl'),'03,05,08,11');
+  assert.equal(months('quarterly-register-receipt'),'04,07,10');
+  assert.ok(list.every(e=>e.date?e.draft&&!e.onDemand:e.onDemand&&!e.draft));
+  assert.ok(list.some(e=>e.guide==='industry-review'&&e.date==='2027-03-31'&&e.title));
+});
+test('기준일이 지정되면 해당 업무만 구체화하고 수시 업무의 발생 조건은 유지한다',()=>{
+  const date='2027-04-29', id='earnings-2027-1-earnings-notice', period={2027:{earnings:['',date]}};
+  const list=C.eventsForYear(D,2027,{settings:period});
+  assert.equal(list.filter(e=>e.id===id).length,1);
+  assert.equal(list.find(e=>e.id===id).date,'2027-04-22');
+  assert.equal(list.find(e=>e.id===id).draft,true);
+  assert.equal(list.find(e=>e.id==='earnings-2027-1-earnings-release').date,date);
+  assert.equal(list.find(e=>e.id==='earnings-2027-1-analyst-coverage').date,null);
+  assert.ok(list.find(e=>e.id==='earnings-2027-2-earnings-release').onDemand);
+  const saved=C.eventsForYear(D,2027,{overrides:{[id]:{date:'2027-04-23'}}}).find(e=>e.id===id);
+  assert.equal(saved.date,'2027-04-23');assert.ok(saved.confirmed&&!saved.onDemand);
 });
 test('주총일에서 공고·전자투표·보고서·후속 업무를 계산한다',()=>{
   const list=C.eventsForYear(D,2027,{settings:{2027:{agm:'2027-03-25'}}});

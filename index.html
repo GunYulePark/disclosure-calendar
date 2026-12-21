@@ -9,16 +9,16 @@
   <meta name="description" content="월별 공시 일정과 주주총회, 실적발표 준비를 한눈에 확인하는 업무 캘린더">
   <title>공시 캘린더</title>
   <link rel="icon" href="./favicon.svg?v=20261126-1" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=20261126-1">
-  <script src="./data.js?v=handover-pptx" defer></script>
-  <script src="./calendar.js?v=20261126-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=annual-work">
+  <script src="./data.js?v=annual-work" defer></script>
+  <script src="./calendar.js?v=annual-work" defer></script>
   <script src="./storage.js?v=20261126-1" defer></script>
   <script src="./ui.js?v=20261126-1" defer></script>
   <script src="./vendor/supabase.js?v=20261126-1" defer></script>
   <script src="./db-config.js?v=20261126-1" defer></script>
   <script src="./sync-core.js?v=20261126-1" defer></script>
   <script src="./cloud.js?v=20261126-1" defer></script>
-  <script src="./app.js?v=20261126-1" defer></script>
+  <script src="./app.js?v=annual-work" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -67,7 +67,7 @@
             <section id="task-table-panel" class="table-panel" aria-label="이달의 업무 목록" hidden><div class="table-panel-heading"><h3>이달의 업무 <span id="table-count"></span></h3><span>준비 초안 포함</span></div><div id="task-table" class="table-scroll"></div></section>
           </div>
           <aside class="right-panel" aria-label="이번 달 업무 안내">
-            <section class="month-tasks"><div class="section-heading"><h3>이번 달 챙길 일 <span id="month-task-count"></span></h3></div><p class="month-task-hint">예상 소요일을 반영해 달력에 배치했습니다.</p><div id="month-tasks-list"></div></section>
+            <section class="month-tasks"><div class="section-heading"><h3>이번 달 챙길 일 <span id="month-task-count"></span></h3></div><p class="month-task-hint">예상 소요일을 반영해 달력에 배치했습니다.</p><details id="on-demand-tasks" class="on-demand-tasks" hidden><summary>수시 업무 <span id="on-demand-count" class="count-pill"></span></summary><div id="on-demand-list"></div></details><div id="month-tasks-list"></div></section>
             <section class="focus-card"><div class="eyebrow">이달의 체크포인트</div><h3 id="focus-title"></h3><p id="focus-description"></p><div id="focus-tags" class="focus-tags"></div></section>
             <section class="agenda-card"><div class="section-heading"><h3 id="agenda-title">이달의 일정</h3><span id="agenda-count" class="count-pill"></span></div><div id="agenda-list"></div></section>
             <button id="agm-prompt" class="agm-prompt"><span class="prompt-icon" data-icon="calendar"></span><span><strong>주총 기준일 설정</strong><small>주총일에 맞춰 준비 일정을 표시합니다.</small></span><span data-icon="right"></span></button>

@@ -51,7 +51,7 @@
       const originalDurationDays=event.durationDays;
       const override=overrides[event.id];
       if(override && parseDate(override.date)) {
-        event.date=override.date; event.month=event.date.slice(0,7); event.label='직접 저장한 일정'; event.confirmed=true;event.draft=false;
+        event.date=override.date; event.month=event.date.slice(0,7); event.label='직접 저장한 일정'; event.confirmed=true;event.draft=false;event.onDemand=false;
       }
       if(override?.durationDays!==undefined)event.durationDays=duration(override.durationDays);
       event.endDate=workDates(event.date,event.durationDays).at(-1)||null;
@@ -65,17 +65,35 @@
         const date=plan?nextWeekday(`${y}-${pad(month)}-${pad(plan.day)}`):null;
         add({id:`month-${y}-${pad(month)}-${rule.guide}`,guide:rule.guide,date,month:`${y}-${pad(month)}`,durationDays:plan?.days||1,label:plan?'준비 일정 초안':'월 중 진행',draft:Boolean(plan),confirmed:false});
       }
-      for(const rule of data.dateRules) add({id:`date-${y}-${rule.month}-${rule.guide}`,guide:rule.guide,date:`${y}-${pad(rule.month)}-${pad(rule.day)}`,month:`${y}-${pad(rule.month)}`,title:rule.title,label:rule.label,confirmed:false});
-      if(parseDate(cfg.agm)) for(const rule of data.agmRules) {
-        const date=shiftDate(cfg.agm,rule.offset);
-        add({id:`agm-${y}-${rule.guide}`,guide:rule.guide,date,month:date.slice(0,7),label:rule.label,confirmed:Boolean(rule.confirmed),anchor:cfg.agm});
+      function addOnDemand(rule,month,id=`month-${y}-${pad(month)}-${rule.guide}`,title){
+        add({id,guide:rule.guide,title:title||guides.get(rule.guide).title,date:null,month:`${y}-${pad(month)}`,label:rule.label||'발생·안내 확인 후',onDemand:true});
       }
-      (cfg.earnings||[]).forEach((anchor,index)=>{
-        if(!parseDate(anchor))return;
-        const quarter=['전년 4분기','1분기','2분기','3분기'][index];
+      for(const rule of data.onDemandRules||[]) for(const month of rule.months) addOnDemand(rule,month);
+      for(const guide of data.ongoingGuides||[]) for(let month=1;month<=12;month++) addOnDemand({guide},month);
+      for(const rule of data.dateRules) add({id:`date-${y}-${rule.month}-${rule.guide}`,guide:rule.guide,date:`${y}-${pad(rule.month)}-${pad(rule.day)}`,month:`${y}-${pad(rule.month)}`,title:rule.title||guides.get(rule.guide).title,label:rule.label,confirmed:false,draft:true});
+      const agm=parseDate(cfg.agm)?cfg.agm:null;
+      for(const rule of data.agmRules) {
+        const id=`agm-${y}-${rule.guide}`;
+        if(agm){
+          const date=shiftDate(agm,rule.offset);
+          add({id,guide:rule.guide,date,month:date.slice(0,7),durationDays:rule.durationDays,label:rule.label,confirmed:Boolean(rule.confirmed),draft:!rule.confirmed,anchor:agm});
+        }else if(rule.fallbackMonth){
+          addOnDemand({...rule,label:'주총일 확인 후 일정 지정'},rule.fallbackMonth,id);
+        }
+      }
+      ['전년 4분기','1분기','2분기','3분기'].forEach((quarter,index)=>{
+        const value=cfg.earnings?.[index],anchor=parseDate(value)?value:null;
+        const fallbackMonth=data.earningsMonths?.[index];
         for(const rule of data.earningsRules) {
-          const date=shiftDate(anchor,rule.offset), guide=guides.get(rule.guide);
-          add({id:`earnings-${y}-${index}-${rule.guide}`,guide:rule.guide,title:`${quarter} ${guide.title}`,date,month:date.slice(0,7),label:rule.label,confirmed:Boolean(rule.confirmed),anchor});
+          const id=`earnings-${y}-${index}-${rule.guide}`,title=`${quarter} ${guides.get(rule.guide).title}`;
+          if(anchor&&!rule.afterRelease){
+            const date=shiftDate(anchor,rule.offset);
+            add({id,guide:rule.guide,title,date,month:date.slice(0,7),label:rule.label,confirmed:Boolean(rule.confirmed),draft:!rule.confirmed,anchor});
+          }else if(anchor||fallbackMonth){
+            const month=anchor?Number(anchor.slice(5,7)):fallbackMonth;
+            const label=rule.afterRelease?rule.label:'실적발표일 확인 후 일정 지정';
+            addOnDemand({...rule,label},month,id,title);
+          }
         }
       });
     }

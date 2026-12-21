@@ -102,3 +102,6 @@ form>label,.date-fields>label{display:flex;flex-direction:column;gap:8px;font-si
 .schedule-preview-bar p{color:var(--muted);font-size:var(--text-meta);line-height:1.6;margin-top:4px}
 .schedule-preview-actions,.preview-file-actions{display:flex;gap:8px;flex-wrap:wrap}
 .state-tag.deadline{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.on-demand-tasks{margin:10px 0;border-block:1px solid var(--border)}
+.on-demand-tasks summary{padding:9px 0;cursor:pointer;color:var(--foreground);font-size:var(--text-sm);font-weight:600}
+.on-demand-tasks summary .count-pill{margin-left:2px}
